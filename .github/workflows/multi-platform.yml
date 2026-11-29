@@ -73,10 +73,10 @@ jobs:
       - name: "Latest Release"
         uses: ncipollo/release-action@v1
         with:
-          name: "1.1: New addition"
+          name: "1.2: 2.2091 and Geode v6 update"
           body: 
-           I should add those earlier
-          tag: "1.1"
+           yay
+          tag: "1.2"
           prerelease: false
           allowUpdates: true
           artifactErrorsFailBuild: true
