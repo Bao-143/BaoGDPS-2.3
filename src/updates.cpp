@@ -1,38 +1,40 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/utils/web.hpp>
+#include <Geode/utils/async.hpp>
 
 using namespace geode::prelude;
 
 static const char* GITHUB_API = "https://api.github.com/repos/Bao-143/BaoGDPS-2.3/releases/latest";
 
-static EventListener<web::WebTask> g_updateListener;
+static async::TaskHolder<web::WebResponse> g_updateTask;
 static bool g_checked = false;
 
 static void checkForUpdate() {
-    g_updateListener.bind([](web::WebTask::Event* e) {
-        auto* res = e->getValue();
-        if (!res) return;                     
-        if (!res->ok()) {
-            log::warn("Update check failed: HTTP {}", res->code());
+    auto req = web::WebRequest();
+    req.userAgent("Bao-143-BaoGDPS-2.3-update-checker"); 
+    req.timeout(asp::time::Duration::fromSecs(10));
+
+    g_updateTask.spawn(req.get(GITHUB_API), [](web::WebResponse res) {
+        if (!res.ok()) {
+            log::warn("Update check failed: HTTP {}", res.code());
             return;
         }
 
-        auto json = res->json();
+        auto json = res.json();
         if (!json) return;
 
         std::string tag = (*json)["tag_name"].asString().unwrapOr("");
         std::string pageUrl = (*json)["html_url"].asString().unwrapOr("");
-        std::string notes = (*json)["name"].asString().unwrapOr(tag);
         if (tag.empty() || pageUrl.empty()) return;
 
-        auto latest = VersionInfo::parse(tag);   
+        auto latest = VersionInfo::parse(tag);
         if (!latest) return;
 
         auto current = Mod::get()->getVersion();
-        if (latest.unwrap() <= current) return;  
+        if (latest.unwrap() <= current) return; 
 
-        // mod get rect
+        
         if (Mod::get()->getSavedValue<std::string>("last-prompted") == tag) return;
         Mod::get()->setSavedValue("last-prompted", tag);
 
@@ -50,12 +52,8 @@ static void checkForUpdate() {
             }
         );
     });
-
-    auto req = web::WebRequest();
-    req.userAgent("Bao-143-BaoGDPS-2.3-update-checker"); /
-    req.timeout(std::chrono::seconds(10));
-    g_updateListener.setFilter(req.get(GITHUB_API));
 }
+
 
 class $modify(UpdateMenuLayer, MenuLayer) {
     bool init() {
