@@ -8,8 +8,8 @@ using namespace geode::prelude;
 
 #include <regex>
 
-#include <bao143.game-objects-factory/include/main.hpp>
-#include <bao143.game-objects-factory/include/impl.hpp>
+#include <bao143.game-objects-factory-old/include/main.hpp>
+#include <bao143.game-objects-factory-old/include/impl.hpp>
 
 void SetupObjects();
 $on_mod(Loaded) { SetupObjects(); }
