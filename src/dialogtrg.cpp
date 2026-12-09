@@ -1,7 +1,7 @@
 #include <giveitaname.hpp>
 
-#include <bao143.game-objects-factory/include/main.hpp>
-#include <bao143.game-objects-factory/include/impl.hpp>
+#include <bao143.game-objects-factory-old/include/main.hpp>
+#include <bao143.game-objects-factory-old/include/impl.hpp>
 
 // DIALOGUE TRIGGER EXTENSIONS
 
