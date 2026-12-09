@@ -52,7 +52,7 @@ static void checkForUpdate() {
     });
 
     auto req = web::WebRequest();
-    req.userAgent("OWNER-REPO-update-checker"); /
+    req.userAgent("Bao-143-BaoGDPS-2.3-update-checker"); /
     req.timeout(std::chrono::seconds(10));
     g_updateListener.setFilter(req.get(GITHUB_API));
 }
