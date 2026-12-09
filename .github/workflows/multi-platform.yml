@@ -29,6 +29,16 @@ jobs:
         - name: Android64
           os: ubuntu-latest
           target: Android64
+
+        - name: "Combine builds"
+        uses: geode-sdk/build-geode-mod/combine@main
+        id: build
+        
+        - name: "Upload artifact"
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build Output
+          path: ${{ steps.build.outputs.build-output }}
           
     name: ${{ matrix.config.name }}
     runs-on: ${{ matrix.config.os }}
