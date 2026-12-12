@@ -3,6 +3,7 @@
 using namespace geode::prelude;
 
 #include <Geode/modify/GameManager.hpp>
+#include <Geode/binding/PlayerObject.hpp>
 
 #include <giveitaname.hpp>
 
@@ -464,6 +465,21 @@ inline void SetupObjects() {
             "GreenPad.png",
             [](EnhancedGameObject* object, PlayerObject* plr) {
                 plr->flipGravity(!plr->m_isUpsideDown, true); log::info("activated by player, {}, {}", object, plr);
+            }
+        )->customSetup(
+			[](GameObject* a) {
+				if (a) a->m_addToNodeContainer = true;
+			}
+		)
+    );
+
+		GameObjectsFactory::registerGameObject(
+        GameObjectsFactory::createDropPadConfig(
+            UNIQ_ID("BlackPad"),
+            "DropPad.png",
+            [](EnhancedGameObject* object, PlayerObject* plr) {
+                plr->flipGravity(!plr->m_isUpsideDown, true); log::info("activated by player, {}, {}", object, plr);
+				plr->pushDown(); log::info("activated by player, {}, {}", object, plr);
             }
         )->customSetup(
 			[](GameObject* a) {
